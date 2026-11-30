@@ -10,7 +10,7 @@ Interpret native byte order, inode records, B+trees, direct and indirect datastr
 
 ## 3. Common V2 implementation and capabilities
 
-Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. Hosted and import-free firmware targets share the engine.
+Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. Hosted and import-free firmware targets share the engine. The descriptor exposes CORE probe, mount/unmount, stat, list and read; VOLUME query and label retrieval; METADATA mode retrieval and readlink; and ALLOCATION map. Allocation mapping is read-only and does not advertise relocation.
 
 ## 4. Integrity, mutation, allocation and recovery
 
@@ -35,4 +35,4 @@ The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/
 - [Project philosophy](docs/PHILOSOPHY.md)
 - [Common ABI](https://github.com/Infiltrator-Projects/Libraries)
 
-Preserve inherited notices and licences on source extraction; new project-authored code uses GPL-3.0-or-later. The [technical reference](docs/BeFS-TECHNICAL-REFERENCE.md) expands original-format research. installation remains pending. Central code or test results are not evidence of an independent provider.
+Preserve inherited notices and licences on source extraction; new project-authored code uses GPL-3.0-or-later. The [technical reference](docs/BeFS-TECHNICAL-REFERENCE.md) expands original-format research. Production installation requires separately verified release evidence. Central code or test results are not evidence of an independent provider.
