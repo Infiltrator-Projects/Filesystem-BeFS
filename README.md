@@ -2,7 +2,7 @@
 
 ## 1. Purpose and format scope
 
-BeOS File System (BeFS), distinct from UnixWare BFS. This repository is the designated independent implementation home for InfiltratorOS. **Independent read-only Common V2 development provider. No installable release has been published.**
+BeOS File System (BeFS), distinct from UnixWare BFS. This repository is the designated independent implementation home for InfiltratorOS. **Independent read-only Common V2 development provider. v0.1.1 runtime release published.**
 
 ## 2. On-disk architecture and invariants
 
@@ -18,11 +18,11 @@ Mutation, formatting, check/repair and DEFRAG map/plan/execute/verify/recover re
 
 ## 5. Build, installation and release
 
-The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/Documentation/Filesystem-BeFS.pdf`. Neither file is currently distributed by this repository. Once the implementation qualifies, the intended release is a portable amd64 DEB and CPU-native source-first RUN, with GitHub's automatic source archive. With pinned Common headers under Libraries, use `make check` and `make carrier` for development. These are not installable releases.
+The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/Documentation/Filesystem-BeFS.pdf`. [v0.1.1 runtime release](https://github.com/Infiltrator-Projects/Filesystem-BeFS/releases/tag/v0.1.1) contains the portable amd64 DEB and native RUN. Publication is distinct from qualification of additional features. GitHub generates the source archive. With pinned Common headers under Libraries, use `make check` and `make carrier` for development. These are not installable releases.
 
 ## 6. Qualification and limitations
 
-[Passing hosted, freestanding and sanitizer CI](https://github.com/Infiltrator-Projects/Filesystem-BeFS/actions/runs/45972578631) at `cc977bd41e14a90de1435140f8cfa674affa7a9d`. Constructed fixtures qualify the tested subset; real BeOS/Haiku media, journal replay, full cross-object ownership, indexed attributes, long-link oracle tests and signed boot remain outstanding. No mutation or production packaging qualified.
+[Passing hosted, freestanding and sanitizer CI](https://github.com/Infiltrator-Projects/Filesystem-BeFS/actions/runs/45972578631) at `cc977bd41e14a90de1435140f8cfa674affa7a9d`. Constructed fixtures qualify the tested subset; real BeOS/Haiku media, journal replay, full cross-object ownership, indexed attributes, long-link oracle tests and signed boot remain outstanding. Mutation remains unqualified; runtime publication is recorded separately.
 
 ## 7. Technical references and provenance
 
