@@ -21,8 +21,13 @@ endif
 build/test_befs: tests/test_befs.c Libraries/tests/filesystem_allocation_pages.h Makefile
 	mkdir -p build
 	$(CC) $(BASE) $(CFLAGS) -o $@ $< -ldl
-check: all build/test_befs
+build/test_offline: tests/test_offline.c Makefile
+	mkdir -p build
+	$(CC) $(BASE) $(CFLAGS) -o $@ $< -ldl
+check: all build/test_befs build/test_offline
 	build/test_befs ./build/BEFS.so
+	@set -e; d=$(mktemp -d); trap 'rm -rf "$d"' EXIT; \
+	for s in 512 4096; do build/test_offline ./build/BEFS.so "$d/test-$s.img" $s; done
 clean:
 	rm -rf build
 
