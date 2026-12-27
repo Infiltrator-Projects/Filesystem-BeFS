@@ -74,7 +74,7 @@ int main(int argc,char**argv)
     IfsFsModuleApiEntryV2 entry_;*(void**)(&entry_)=dlsym(lib,IFS_FS_COMMON_EXPORT_V2);assert(entry_);
     const IfsFsModuleApiV2*api=entry_();assert(ifs_fs_api_v2_valid(api,"befs"));
     const IfsFsCoreOpsV2*core=(const void*)ifs_fs_group_v2(api,IFS_FS_GROUP_CORE);
-    const IfsFsMetadataOpsV2*meta=(const void*)ifs_fs_group_v2(api,IFS_FS_GROUP_METADATA);assert(core&&meta&&!core->write);
+    const IfsFsMetadataOpsV2*meta=(const void*)ifs_fs_group_v2(api,IFS_FS_GROUP_METADATA);assert(core&&meta&&core->write&&core->create);
     for(big=0;big<2;++big)for(sector=512;sector<=4096;sector*=8){
         fixture();IfsFsHostRuntimeV2 h={.abi_version=2,.structure_bytes=sizeof h,.capabilities=IFS_FS_HOST_READ_ONLY,
           .volume_bytes=sizeof disk,.logical_sector_bytes=sector,.physical_sector_bytes=sector,.maximum_transfer_bytes=4096,
@@ -85,6 +85,8 @@ int main(int argc,char**argv)
         const IfsFsAllocationOpsV2 *allocation=(const void *)ifs_fs_group_v2(api,IFS_FS_GROUP_ALLOCATION);
         check_allocation_pages(allocation,v,B,h.volume_bytes,info.free_bytes,fixture_allocated);
         char name[256];IfsFsEntryV2 e={.structure_bytes=sizeof e,.name=name,.name_capacity=sizeof name};
+        assert(core->create(v,"/DENIED",1)==IFS_FS_ACCESS);
+        assert(core->write(v,"/proof.bin",0,"X",1)==IFS_FS_ACCESS);
         assert(core->directory_entry(v,"/",0,&e)==0&&!strcmp(name,"dir"));
         assert(core->directory_entry(v,"/",1,&e)==0&&!strcmp(name,"link"));
         assert(core->directory_entry(v,"/",2,&e)==0&&!strcmp(name,"proof.bin"));

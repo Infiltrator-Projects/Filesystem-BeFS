@@ -33,7 +33,7 @@ static int placement_plan(void *handle,const char *path,uint32_t policy,void **o
     if(rc)return unpin(s,m,rc);
     Schedule *p=h->allocate(h->context,sizeof(*p));
     if(!p)return unpin(s,m,IFS_FS_NO_MEMORY);
-    memset(p,0,sizeof(*p));p->token=++plan_serial;
+    zero(p,sizeof(*p));p->token=++plan_serial;
     if(path[1]){
         unsigned length;rc=safe_name(path,&length);
         if(!rc){

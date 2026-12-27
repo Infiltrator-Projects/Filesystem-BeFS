@@ -12,7 +12,7 @@ BASE = -std=c11 -Wall -Wextra -Werror -I$(COMMON_INCLUDE)
 SRC = native/filesystems/befs/befs.c
 .PHONY: all check clean
 all: build/BEFS.so
-build/BEFS.so: $(SRC) $(COMMON_INCLUDE)/infiltratr/filesystem_block_map_v2.h Makefile $(BYTE_OBJECT)
+build/BEFS.so: $(SRC) $(wildcard native/filesystems/befs/offline_*.h) $(COMMON_INCLUDE)/infiltratr/filesystem_block_map_v2.h Makefile $(BYTE_OBJECT)
 	mkdir -p build
 	$(CC) $(BASE) $(CFLAGS) -fPIC -fvisibility=hidden -shared $(MODULE_FLAGS) -o $@ $< $(BYTE_OBJECT)
 ifeq ($(findstring -fsanitize=,$(CFLAGS)),)
