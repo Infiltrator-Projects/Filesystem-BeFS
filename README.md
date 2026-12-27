@@ -15,7 +15,7 @@
 
 ## 1. Purpose and format scope
 
-BeOS File System (BeFS), distinct from UnixWare BFS. This repository is the designated independent implementation home for InfiltratorOS. **Independent read-only Common V2 development provider. v0.1.1 runtime release published.**
+BeOS File System (BeFS), distinct from UnixWare BFS. This repository is the designated independent implementation home for InfiltratorOS. One Common V2 driver serves Boot and the operating system.
 
 ## 2. On-disk architecture and invariants
 
@@ -23,19 +23,21 @@ Interpret native byte order, inode records, B+trees, direct and indirect datastr
 
 ## 3. Common V2 implementation and capabilities
 
-Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. Hosted and import-free firmware targets share the engine. The descriptor exposes CORE probe, mount/unmount, stat, list and read; VOLUME query and label retrieval; METADATA mode retrieval and readlink; and ALLOCATION map. Allocation mapping is read-only and does not advertise relocation.
+Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. The driver also exposes allocation mapping, offline format, create and write, integrity checking, relocation and pending log recovery.
 
 ## 4. Integrity, mutation, allocation and recovery
 
-Mutation, formatting, check/repair and DEFRAG map/plan/execute/verify/recover require format-specific allocation and ordering invariants, exclusive writable host access and demonstrated interruption recovery. Until qualified, reject them before writing. Preserve native disk semantics and do not add a kernel or FUSE fallback as an alternative filesystem authority.
+The offline writer accepts little-endian volumes with 4096-byte blocks in whole 128 MiB allocation groups up to 2 GiB, a single root B+tree leaf, contiguous inode slots, and no attribute indices. It supports up to 32 regular files subject to leaf space and twelve direct runs per file. Each write or relocation copies changed data into free space. The driver checks ownership of every block, writes a native run array and metadata after-images, publishes the log, installs the home blocks, then closes the log. Each phase ends in a durable flush. Only an exact, validated pending transaction can be replayed through DEFRAG recovery.
+
+Mounting arbitrary foreign volumes writable, general journal replay, indexed attributes, subdirectory mutation, deletion and general repair remain outside this profile. Bad log targets, contradictory bitmaps and unowned allocations stop writable access. Use an exclusive host for changes. The reader retains the larger range of clean layouts.
 
 ## 5. Build, installation and release
 
-The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/Documentation/Filesystem-BeFS.pdf`. [v0.1.1 runtime release](https://github.com/Infiltrator-Projects/Filesystem-BeFS/releases/tag/v0.1.1) contains the portable amd64 DEB and native RUN. Publication is distinct from qualification of additional features. GitHub generates the source archive. With pinned Common headers under Libraries, use `make check` and `make carrier` for development. These are not installable releases.
+The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/Documentation/Filesystem-BeFS.pdf`. Both the portable DEB and native RUN use the same provider sources.
 
 ## 6. Qualification and limitations
 
-[Passing hosted, freestanding and sanitizer CI](https://github.com/Infiltrator-Projects/Filesystem-BeFS/actions/runs/45972578631) at `cc977bd41e14a90de1435140f8cfa674affa7a9d`. Constructed fixtures qualify the tested subset; real BeOS/Haiku media, journal replay, full cross-object ownership, indexed attributes, long-link oracle tests and signed boot remain outstanding. Mutation remains unqualified; runtime publication is recorded separately.
+Run `make check` with the pinned Common headers under Libraries. Tests include both byte orders for reading, 512 and 4096-byte sectors for writing, four interrupted flushes per sector size, two pending replays, damaged log and bitmap rejection and exact file comparisons. CI also checks the two recovered files with GRUB as an independent test tool. The installation contains a single freestanding BEFS.so. Original BeOS and Haiku interchange, arbitrary power cuts during a sector write, and physical firmware boot remain unverified.
 
 ## 7. Technical references and provenance
 
