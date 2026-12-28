@@ -23,13 +23,13 @@ Interpret native byte order, inode records, B+trees, direct and indirect datastr
 
 ## 3. Common V2 implementation and capabilities
 
-Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. The driver also exposes allocation mapping, offline format, create and write, integrity checking, relocation and pending log recovery.
+Native clean BeFS reader with both byte orders, validated allocation bitmap, direct, indirect and bounded double-indirect datastreams, native directory B+tree, label and metadata, and link reading. The driver also exposes allocation mapping, offline format, regular-file create, write, rename, truncate and remove, integrity checking, relocation and pending log recovery.
 
 ## 4. Integrity, mutation, allocation and recovery
 
 The offline writer accepts little-endian volumes with 4096-byte blocks in whole 128 MiB allocation groups up to 2 GiB, a single root B+tree leaf, contiguous inode slots, and no attribute indices. It supports up to 32 regular files subject to leaf space and twelve direct runs per file. Each write or relocation copies changed data into free space. The driver checks ownership of every block, writes a native run array and metadata after-images, publishes the log, installs the home blocks, then closes the log. Each phase ends in a durable flush. Only an exact, validated pending transaction can be replayed through DEFRAG recovery.
 
-Mounting arbitrary foreign volumes writable, general journal replay, indexed attributes, subdirectory mutation, deletion and general repair remain outside this profile. Bad log targets, contradictory bitmaps and unowned allocations stop writable access. Use an exclusive host for changes. The reader retains the larger range of clean layouts.
+Mounting arbitrary foreign volumes writable, general journal replay, indexed attributes, subdirectory mutation and general repair remain outside this profile. Bad log targets, contradictory bitmaps and unowned allocations stop writable access. Use an exclusive host for changes. The reader retains the larger range of clean layouts.
 
 ## 5. Build, installation and release
 
