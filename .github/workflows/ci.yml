@@ -98,11 +98,11 @@ jobs:
           sed -e "s/@SOURCE@/$GITHUB_SHA/g" -e "s/@COMMON@/$common/g" -e "s/@SOURCE_HASH@/$source_hash/g" -e "s/@COMMON_HASH@/$common_hash/g" -e "s/@VERSION@/$version/g" scripts/installer.in > "$run"
           chmod +x "$run"
           "$run" --profile aggressive --system-package-mode --build-only --output "$work/native"
-          deb="infiltrator-filesystem-befs_${version}_amd64.deb"
+          deb="filesystem-befs_${version}_amd64.deb"
           pdf="System/Resources/Documentation/Filesystem-BeFS.pdf"
           so="System/Filesystems/BEFS.so"
           for package in "dist/$deb" "$work/native/$deb"; do
-            test "$(dpkg-deb -f "$package" Package)" = 'infiltrator-filesystem-befs'
+            test "$(dpkg-deb -f "$package" Package)" = 'filesystem-befs'
             test "$(dpkg-deb -f "$package" Version)" = "$version"
             test "$(dpkg-deb -f "$package" Architecture)" = amd64
             expected=$(printf './%s\n' "$pdf" "$so" | sort)
@@ -123,7 +123,7 @@ jobs:
           dpkg --force-not-root --force-depends --log="$work/dpkg.log" --root "$package_root" --install "$work/native/$deb"
           cmp "docs/BeFS.pdf" "$package_root/$pdf"
           cmp "$work/extract/$so" "$package_root/$so"
-          dpkg --force-not-root --log="$work/dpkg.log" --root "$package_root" --purge infiltrator-filesystem-befs
+          dpkg --force-not-root --log="$work/dpkg.log" --root "$package_root" --purge filesystem-befs
           test ! -e "$package_root/$pdf"
           test ! -e "$package_root/$so"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
