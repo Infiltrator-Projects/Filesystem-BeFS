@@ -1,5 +1,26 @@
 # Filesystem-BeFS
 
+## Offline engineering handbook
+
+The [Be File System handbook](docs/BeFS.pdf) explores **Block runs and indexed directories**. Its 36 pages include a worked image, annotated source, field tables, I/O traces, recovery exercises and a linked index.
+
+The lab pins the provider source at [984222c8b4db](https://github.com/Infiltrator-Projects/Filesystem-BeFS/tree/984222c8b4dba7bc235591cc0f1dcdd7286e9732). It exercises the stated geometry. The project’s qualification limits still apply.
+
+Save the original PDF and extract the attached `workshop.zip`. With the Linux development tools listed in the lab, run these commands from the checkout root using a fresh study directory.
+
+```sh
+mkdir study
+pdfdetach -save 1 -o study/workshop.zip docs/BeFS.pdf
+cd study
+unzip -q workshop.zip
+sh run.sh
+python3 construct.py empty
+python3 construct.py example
+cmp example.img specimen.img
+```
+
+The Python constructors use the recorded sector placements for this example. The separate compiled exercise calculates the layout through the formatter. Both work on new regular files without network access. See `START.txt` and `ORIGIN` in the attachment for prerequisites and source revisions.
+
 ## Mandatory original operating-system compatibility
 
 **Modern implementation; original filesystem behaviour; complete native compatibility.** This is a binding engineering requirement for this provider, not a claim that qualification is already complete.
@@ -46,7 +67,7 @@ Run `make check` with the pinned Common headers under Libraries. Tests include b
 - [Pinned central source baseline](https://github.com/Infiltrator-Projects/Filesystems/tree/101026021d9088d80b7f0f472d9061f0e2c688a3/native/filesystems/befs)
 - [Native design](native/filesystems/befs/DESIGN.md)
 - [Migration and qualification plan](MIGRATION_STATUS.md)
-- [Original-format reference source](docs/BeFS.pdfstreams) and [PDF](docs/BeFS.pdf)
+- [Earlier compact edition drawing source](docs/BeFS.pdfstreams) and [PDF](docs/BeFS.pdf)
 - [Project philosophy](docs/PHILOSOPHY.md)
 - [Common ABI](https://github.com/Infiltrator-Projects/Libraries)
 
