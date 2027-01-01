@@ -54,7 +54,7 @@ Mounting arbitrary foreign volumes writable, general journal replay, indexed att
 
 ## 5. Build, installation and release
 
-The target installation is `/System/Filesystems/BEFS.so` and `/System/Resources/Documentation/Filesystem-BeFS.pdf`. Both the portable DEB and native RUN use the same provider sources.
+The target installation is `/System/Libraries/Filesystems/BeFS.so` and `/System/Resources/Manuals/Filesystems/BeFS.pdf`. Both the portable DEB and native RUN use the same provider sources.
 
 ## 6. Qualification and limitations
 

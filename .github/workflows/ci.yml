@@ -99,8 +99,8 @@ jobs:
           chmod +x "$run"
           "$run" --profile aggressive --system-package-mode --build-only --output "$work/native"
           deb="filesystem-befs_${version}_amd64.deb"
-          pdf="System/Resources/Documentation/Filesystem-BeFS.pdf"
-          so="System/Filesystems/BEFS.so"
+          pdf="System/Resources/Manuals/Filesystems/BeFS.pdf"
+          so="System/Libraries/Filesystems/BeFS.so"
           for package in "dist/$deb" "$work/native/$deb"; do
             test "$(dpkg-deb -f "$package" Package)" = 'filesystem-befs'
             test "$(dpkg-deb -f "$package" Version)" = "$version"
